@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avatar, The Legend of Aang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --water: #1e88e5;
+            --earth: #8bc34a;
+            --fire: #f44336;
+            --air: #9c27b0;
+            --avatar: #ff9800;
+        }
+        
+        .bg-water {
+            background-color: var(--water);
+        }
+        .bg-earth {
+            background-color: var(--earth);
+        }
+        .bg-fire {
+            background-color: var(--fire);
+        }
+        .bg-air {
+            background-color: var(--air);
+        }
+        .bg-avatar {
+            background-color: var(--avatar);
+        }
+        
+        .text-water {
+            color: var(--water);
+        }
+        .text-earth {
+            color: var(--earth);
+        }
+        .text-fire {
+            color: var(--fire);
+        }
+        .text-air {
+            color: var(--air);
+        }
+        .text-avatar {
+            color: var(--avatar);
+        }
+        
+        .border-water {
+            border-color: var(--water);
+        }
+        .border-earth {
+            border-color: var(--earth);
+        }
+        .border-fire {
+            border-color: var(--fire);
+        }
+        .border-air {
+            border-color: var(--air);
+        }
+        .border-avatar {
+            border-color: var(--avatar);
+        }
+        
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1608889825205-eebdb9fc5806?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .nation-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .nation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        
+        .avatar-cycle {
+            animation: spin 20s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .character-card {
+            transition: all 0.3s ease;
+            perspective: 1000px;
+        }
+        
+        .character-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .character-card-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        
+        .character-card:hover .character-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .character-card-front, .character-card-back {
+            backface-visibility: hidden;
+        }
+        
+        .character-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Header/Navbar -->
+    <header class="bg-gray-900 text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-water text-3xl text-water"></i>
+                <i class="fas fa-mountain text-3xl text-earth"></i>
+                <i class="fas fa-fire text-3xl text-fire"></i>
+                <i class="fas fa-wind text-3xl text-air"></i>
+                <h1 class="text-2xl font-bold ml-2">Avatar Universe</h1>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#home" class="hover:text-avatar transition">Início</a>
+                <a href="#about" class="hover:text-avatar transition">Sobre</a>
+                <a href="#nations" class="hover:text-avatar transition">Nações</a>
+                <a href="#characters" class="hover:text-avatar transition">Personagens</a>
+                <a href="#timeline" class="hover:text-avatar transition">Linha do Tempo</a>
+            </nav>
+            <button class="md:hidden text-2xl" id="menu-toggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-gray-800" id="mobile-menu">
+            <div class="container mx-auto px-4 py-2 flex flex-col space-y-3">
+                <a href="#home" class="hover:text-avatar transition py-2">Início</a>
+                <a href="#about" class="hover:text-avatar transition py-2">Sobre</a>
+                <a href="#nations" class="hover:text-avatar transition py-2">Nações</a>
+                <a href="#characters" class="hover:text-avatar transition py-2">Personagens</a>
+                <a href="#timeline" class="hover:text-avatar transition py-2">Linha do Tempo</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg text-white py-20 md:py-32">
+        <div class="container mx-auto px-4 text-center">
+            <div class="flex justify-center mb-6">
+                <div class="relative w-32 h-32 md:w-40 md:h-40">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Avatar_The_Last_Airbender_logo.svg/1200px-Avatar_The_Last_Airbender_logo.svg.png" alt="Avatar Logo" class="w-full h-full object-contain">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-full h-full border-4 border-avatar rounded-full opacity-20 avatar-cycle"></div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="text-4xl md:text-6xl font-bold mb-4">Explore o Mundo de Avatar</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Descubra tudo sobre A Lenda de Aang e A Lenda de Korra, as quatro nações e a jornada do Avatar.</p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#about" class="bg-avatar hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full transition">Comece a Jornada</a>
+                <a href="#characters" class="bg-white hover:bg-gray-200 text-gray-800 font-bold py-3 px-6 rounded-full transition">Conheça os Personagens</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Sobre o Mundo de Avatar</h2>
+            
+            <div class="flex flex-col md:flex-row gap-8 mb-16">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4 text-fire">A Lenda de Aang</h3>
+                    <p class="text-gray-700 mb-4">A série segue as aventuras de Aang, um jovem de 12 anos que é o Avatar atual e o último sobrevivente de sua nação, os Nômades do Ar. Com a ajuda de seus amigos Katara, Sokka e Toph, Aang deve dominar os quatro elementos (Água, Terra, Fogo e Ar) para derrotar a Nação do Fogo e trazer equilíbrio ao mundo.</p>
+                    <p class="text-gray-700">A série é composta por três livros (Água, Terra e Fogo), cada um representando um elemento que Aang precisa dominar. A jornada é repleta de desafios, amizades e lições sobre responsabilidade e crescimento pessoal.</p>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-100 rounded-xl overflow-hidden shadow-lg">
+                        <img src="multimidia/avatar.jpg" alt="multimidia/equipe 1.jpg">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row-reverse gap-8">
+                <div class="md:w-1/2">
+                    <h3 class="text-2xl font-bold mb-4 text-water">A Lenda de Korra</h3>
+                    <p class="text-gray-700 mb-4">Situada 70 anos após os eventos de A Lenda de Aang, a série segue Korra, a nova encarnação do Avatar após Aang. Diferente de seu predecessor, Korra já domina três elementos desde criança e precisa aprender apenas o Dobra de Ar.</p>
+                    <p class="text-gray-700">A série explora temas mais maduros como conflitos políticos, desigualdade social e desafios pessoais. Dividida em quatro livros (Ar, Espíritos, Mudança e Equilíbrio), Korra enfrenta novos vilões que desafiam não apenas sua habilidade como Avatar, mas também o próprio papel do Avatar no mundo em transformação.</p>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="bg-gray-100 rounded-xl overflow-hidden shadow-lg">
+                        <img src="multimidia/equipe avatar.jpg" alt="multimidia/equipe 2.jpg">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Nations Section -->
+    <section id="nations" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">As Quatro Nações</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Water Tribe -->
+                <div class="nation-card bg-white rounded-xl overflow-hidden shadow-md border-l-4 border-water">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-water text-4xl text-water mr-3"></i>
+                            <h3 class="text-2xl font-bold text-water">Tribo da Água</h3>
+                            <h1>Norte & Sul</h1>
+                        </div>
+                        <p class="text-gray-700 mb-4">A Tribo da Água é composta principalmente por dobradores de água e está dividida entre o Polo Norte e o Polo Sul. A dobra de água é a arte do fluxo e adaptação.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-snowflake text-water mr-2"></i>
+                                <span>Localização: Polos Norte e Sul</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-moon text-water mr-2"></i>
+                                <span>Espírito Guardião: Lua e Oceano</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-users text-water mr-2"></i>
+                                <span>Personagens: Katara, Sokka, Korra</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Earth Kingdom -->
+                <div class="nation-card bg-white rounded-xl overflow-hidden shadow-md border-l-4 border-earth">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-mountain text-4xl text-earth mr-3"></i>
+                            <h3 class="text-2xl font-bold text-earth">Reino da Terra</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">O maior e mais populoso dos quatro reinos, o Reino da Terra é conhecido por sua perseverança e força. A dobra de terra é baseada na força e estabilidade.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-globe-asia text-earth mr-2"></i>
+                                <span>Localização: Continente central</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-dungeon text-earth mr-2"></i>
+                                <span>Capital: Ba Sing Se</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-users text-earth mr-2"></i>
+                                <span>Personagens: Toph, Rei Bumi, Bolin</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Fire Nation -->
+                <div class="nation-card bg-white rounded-xl overflow-hidden shadow-md border-l-4 border-fire">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-fire text-4xl text-fire mr-3"></i>
+                            <h3 class="text-2xl font-bold text-fire">Nação do Fogo</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">A Nação do Fogo é uma monarquia absoluta com uma cultura baseada no poder e ambição. A dobra de fogo deriva da energia e força de vontade.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-volcano text-fire mr-2"></i>
+                                <span>Localização: Arquipélago vulcânico</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-sun text-fire mr-2"></i>
+                                <span>Fonte de Poder: Cometa Sozin</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-users text-fire mr-2"></i>
+                                <span>Personagens: Zuko, Azula, Iroh</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Air Nomads -->
+                <div class="nation-card bg-white rounded-xl overflow-hidden shadow-md border-l-4 border-air">
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-wind text-4xl text-air mr-3"></i>
+                            <h3 class="text-2xl font-bold text-air">Nômades do Ar</h3>
+                        </div>
+                        <p class="text-gray-700 mb-4">Os Nômades do Ar eram um povo pacífico e espiritual que vivia em templos aéreos. A dobra de ar é baseada na liberdade e evasão.</p>
+                        <ul class="space-y-2">
+                            <li class="flex items-center">
+                                <i class="fas fa-cloud text-air mr-2"></i>
+                                <span>Localização: Quatro templos aéreos</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-dove text-air mr-2"></i>
+                                <span>Espírito Guardião: Bisões Voadores</span>
+                            </li>
+                            <li class="flex items-center">
+                                <i class="fas fa-users text-air mr-2"></i>
+                                <span>Personagens: Aang, Tenzin, Jinora</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Characters Section -->
+    <section id="characters" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">Personagens Principais</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Aang -->
+                <div class="character-card">
+                    <div class="character-card-inner relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                        <div class="character-card-front absolute w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1633613286991-611fe299c4be?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Aang" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Aang</h3>
+                                <p class="text-air font-semibold">O Avatar</p>
+                            </div>
+                        </div>
+                        <div class="character-card-back absolute w-full h-full bg-air text-white p-4 flex flex-col justify-center items-center">
+                            <h3 class="text-xl font-bold mb-2">Aang</h3>
+                            <p class="text-center mb-4">O último dobrador de ar e Avatar que terminou a Guerra dos Cem Anos.</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-white text-air px-2 py-1 rounded-full text-xs font-bold">Ar</span>
+                                <span class="bg-white text-water px-2 py-1 rounded-full text-xs font-bold">Água</span>
+                                <span class="bg-white text-earth px-2 py-1 rounded-full text-xs font-bold">Terra</span>
+                                <span class="bg-white text-fire px-2 py-1 rounded-full text-xs font-bold">Fogo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Korra -->
+                <div class="character-card">
+                    <div class="character-card-inner relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                        <div class="character-card-front absolute w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1633613286848-e6f43bbafb8d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Korra" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Korra</h3>
+                                <p class="text-water font-semibold">O Avatar</p>
+                            </div>
+                        </div>
+                        <div class="character-card-back absolute w-full h-full bg-water text-white p-4 flex flex-col justify-center items-center">
+                            <h3 class="text-xl font-bold mb-2">Korra</h3>
+                            <p class="text-center mb-4">A sucessora de Aang que enfrentou desafios em um mundo em rápida modernização.</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-white text-water px-2 py-1 rounded-full text-xs font-bold">Água</span>
+                                <span class="bg-white text-earth px-2 py-1 rounded-full text-xs font-bold">Terra</span>
+                                <span class="bg-white text-fire px-2 py-1 rounded-full text-xs font-bold">Fogo</span>
+                                <span class="bg-white text-air px-2 py-1 rounded-full text-xs font-bold">Ar</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Zuko -->
+                <div class="character-card">
+                    <div class="character-card-inner relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                        <div class="character-card-front absolute w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1633613287205-5a0be8a1c8de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Zuko" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Zuko</h3>
+                                <p class="text-fire font-semibold">Príncipe da Nação do Fogo</p>
+                            </div>
+                        </div>
+                        <div class="character-card-back absolute w-full h-full bg-fire text-white p-4 flex flex-col justify-center items-center">
+                            <h3 class="text-xl font-bold mb-2">Zuko</h3>
+                            <p class="text-center mb-4">O príncipe exilado que se redimiu e ajudou Aang a derrotar seu pai, o Senhor do Fogo.</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-white text-fire px-2 py-1 rounded-full text-xs font-bold">Fogo</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Toph -->
+                <div class="character-card">
+                    <div class="character-card-inner relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                        <div class="character-card-front absolute w-full h-full">
+                            <img src="https://images.unsplash.com/photo-1633613287205-5a0be8a1c8de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Toph" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+                                <h3 class="text-xl font-bold text-white">Toph Beifong</h3>
+                                <p class="text-earth font-semibold">A Dobra de Terra mais poderosa</p>
+                            </div>
+                        </div>
+                        <div class="character-card-back absolute w-full h-full bg-earth text-white p-4 flex flex-col justify-center items-center">
+                            <h3 class="text-xl font-bold mb-2">Toph Beifong</h3>
+                            <p class="text-center mb-4">A inventora da Dobra de Metal e uma das dobradoras de terra mais poderosas da história.</p>
+                            <div class="flex space-x-2">
+                                <span class="bg-white text-earth px-2 py-1 rounded-full text-xs font-bold">Terra</span>
+                                <span class="bg-white text-gray-800 px-2 py-1 rounded-full text-xs font-bold">Metal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <button id="show-more" class="bg-avatar hover:bg-orange-600 text-white font-bold py-3 px-6 rounded-full transition">Mostrar Mais Personagens</button>
+            </div>
+            
+            <div id="more-characters" class="hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
+                <!-- Katara -->
+                <div class="character-card">
+                    <div class="character-card-inner relative w-full h-80 rounded-xl overflow-hidden shadow-lg">
+                        <div class="character-card-front absolute w-full h-full">
+                            <img src="multimidia/avatar.jpg" alt="multimidia/avatar.jpg">
+                            <img src="https://images.unsplash.com/photo-1633613287205-5a0be8a1c8de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8
+</html>
